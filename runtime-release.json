@@ -1,0 +1,13 @@
+{
+  "version": "v2.8.0",
+  "assets": {
+    "darwin-arm64": {
+      "url": "",
+      "sha256": ""
+    },
+    "darwin-x64": {
+      "url": "",
+      "sha256": ""
+    }
+  }
+}

@@ -1,0 +1,11 @@
+# 本地 Homepage 运行副本（开发兜底）
+.homepage-app/
+
+# 构建产物与本地调试文件
+dist/
+.gstack/
+config/.gstack/
+config/logs/
+.DS_Store
+*.bak-*
+__pycache__/

@@ -1,0 +1,18 @@
+# 顶部组件 —— 文档: https://gethomepage.dev/configs/info-widgets/
+# 说明：没有配 search 组件。搜索由 config/custom.js 接管，
+#      原生 search 组件会和它重复出现两个输入框。
+#      如需恢复原生搜索，取消下面 search 块的注释即可。
+- resources:
+    cpu: true
+    memory: true
+    disk: /
+# - search:
+#     provider: custom
+#     url: https://www.google.com/search?q=
+#     target: _blank
+- datetime:
+    text_size: xl
+    format:
+      dateStyle: short
+      timeStyle: short
+      hour12: false

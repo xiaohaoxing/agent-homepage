@@ -1,0 +1,16 @@
+# Homepage 设置 — 文档: https://gethomepage.dev/configs/settings/
+title: 我的工作台
+language: zh-CN
+theme: dark
+color: slate
+headerStyle: boxed
+
+# 链接默认在当前标签页直接打开；按住 Cmd/Ctrl 点击仍可新开标签
+target: _self
+hideVersion: true
+statusStyle: dot
+
+# 搜索由 config/custom.js 自建（输入框、热键、结果面板），
+# 关掉 Homepage 自带的「按任意键唤起原生搜索」，避免出现第二套搜索入口
+quicklaunch:
+  disabled: true

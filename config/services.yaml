@@ -1,0 +1,28 @@
+# 示例配置：Agent 初始化时会用你勾选的高频站点替换它（覆盖前会先备份）。
+# 服务卡片文档: https://gethomepage.dev/configs/services/
+# extraUrls 可写 weight（数字越大越靠前；不写时默认 prod > qa > stage）。
+
+- 常用:
+    - GitHub:
+        icon: si-github-#e5e7eb
+        aliases: github, git, 代码
+        description: 代码托管
+        href: https://github.com/
+    - Homepage 文档:
+        icon: mdi-book-open-page-variant-#06b6d4
+        aliases: docs, homepage, 文档
+        description: 官方配置文档
+        href: https://gethomepage.dev/
+- 多环境示例:
+    - Example:
+        icon: mdi-web-#64748b
+        aliases: example, demo, 示例
+        description: Stage · Prod
+        href: https://example.com/
+        extraUrls:
+          - label: Stage
+            href: https://stage.example.com/
+            weight: 1
+          - label: Prod
+            href: https://example.com/
+            weight: 2

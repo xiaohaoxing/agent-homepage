@@ -1,0 +1,61 @@
+name: Build Homepage runtime
+
+# 手动触发构建；推送 runtime-v* tag 时同时把产物挂到 GitHub Release。
+# 产物是 scripts/bootstrap.py 需要的：
+#   homepage-runtime-<homepage 版本>-<平台>-<架构>.tar.gz (+ .sha256)
+# 构建后把 Release 里的 url / sha256 填进仓库根目录的 runtime-release.json。
+on:
+  workflow_dispatch:
+    inputs:
+      homepage_version:
+        description: "Homepage tag（如 v2.8.0）"
+        required: true
+        default: v2.8.0
+  push:
+    tags:
+      - "runtime-v*"
+
+permissions:
+  contents: write
+
+jobs:
+  runtime:
+    # 用 macOS runner：scripts/build-runtime.sh 会按 runner 的 Node 架构生成对应 artifact
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.19.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.19.0
+
+      - name: Show runner arch
+        run: uname -m
+
+      - name: Build runtime
+        env:
+          HOMEPAGE_VERSION: ${{ inputs.homepage_version || 'v2.8.0' }}
+        run: bash scripts/build-runtime.sh
+
+      - name: Show checksum
+        run: cat dist/*.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: homepage-runtime
+          path: |
+            dist/*.tar.gz
+            dist/*.sha256
+
+      - name: Upload to GitHub Release (runtime-v* tags)
+        if: startsWith(github.ref, 'refs/tags/runtime-v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || \
+            gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes "Homepage runtime"
+          gh release upload "$GITHUB_REF_NAME" dist/*.tar.gz dist/*.sha256 --clobber
