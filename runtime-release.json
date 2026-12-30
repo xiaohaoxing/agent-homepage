@@ -3,7 +3,7 @@
   "assets": {
     "darwin-arm64": {
       "url": "https://github.com/xiaohaoxing/agent-homepage/releases/download/runtime-v2.8.0/homepage-runtime-v2.8.0-darwin-arm64.tar.gz",
-      "sha256": "22b2a3b2140684c96138e212412faecf6f9d06fd104258fb71d0ccfa98ad11cf"
+      "sha256": "844ea087fd2b2053e701cd9185ac1805bf554297ef1eb06ef5af10832e8ac807"
     },
     "darwin-x64": {
       "url": "",
