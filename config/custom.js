@@ -102,7 +102,12 @@
 
   /** 有个人配置时用我们自己的容器；否则仍用 Homepage 的服务端渲染 */
   function navRoot() {
-    return document.getElementById("ws-groups") || document.getElementById("layout-groups");
+    return document.getElementById("ws-groups") || document.getElementById("layout-groups") || document.getElementById("services");
+  }
+
+  /** Homepage 的默认分组容器：settings.yaml 有 layout 时是 #layout-groups，没有 layout 时是 #services */
+  function defaultGroupRoots() {
+    return [document.getElementById("layout-groups"), document.getElementById("services")].filter(Boolean);
   }
 
   // ─────────────────────────── 空间分页 ───────────────────────────
@@ -133,7 +138,7 @@
 
     // 状态栏（resources / datetime）放最顶部，空间 tab 紧跟在它下面
     const widgets = document.getElementById("information-widgets");
-    const groups = document.getElementById("layout-groups");
+    const groups = document.getElementById("layout-groups") || document.getElementById("services");
     if (widgets?.parentNode) {
       widgets.parentNode.insertBefore(bar, widgets.nextSibling);
     } else if (groups?.parentNode) {
@@ -1413,7 +1418,7 @@
   function buildFromPage() {
     if (NAV) return clone(NAV);
     const groups = [];
-    document.querySelectorAll("#layout-groups .services-group").forEach((g) => {
+    navRoot()?.querySelectorAll(".services-group").forEach((g) => {
       const gname = (g.querySelector("h2")?.textContent || "未命名分组").trim();
       const services = [];
       g.querySelectorAll("li.service").forEach((li) => {
@@ -1550,15 +1555,16 @@
   }
 
   function renderNavGroups() {
-    const host = byId("layout-groups");
+    const roots = defaultGroupRoots();
+    const host = roots[0] || null;
     let box = byId("ws-groups");
     if (!NAV) {
       box?.remove();
-      if (host) host.style.display = "";
+      roots.forEach((r) => { r.style.display = ""; });
       document.querySelectorAll(".ws-dropdown").forEach((d) => d.remove());
       return;
     }
-    if (host) host.style.display = "none";
+    roots.forEach((r) => { r.style.display = "none"; });
     if (!box) {
       box = mk("div", "flex flex-wrap m-4 sm:m-8 sm:mt-4 items-start mb-2");
       box.id = "ws-groups";
@@ -1604,7 +1610,8 @@
     SPACES = DEFAULT_SPACES;
     injectSpaceTabs(true);
     // 默认导航的卡片之前被我们清过多环境标记，这里重建一遍
-    document.querySelectorAll("#layout-groups li.service").forEach((li) => {
+    const defaultCards = defaultGroupRoots().flatMap((root) => [...root.querySelectorAll("li.service")]);
+    defaultCards.forEach((li) => {
       delete li.dataset.wsMulti;
       li.classList.remove("ws-multi");
       li.querySelectorAll(".ws-caret").forEach((n) => n.remove());
@@ -2465,8 +2472,9 @@
     removeNativeSearchWidget();
     // React 偶尔会重新挂载分组容器；个人配置生效时保持默认分组隐藏
     if (NAV) {
-      const host = byId("layout-groups");
-      if (host && host.style.display !== "none") host.style.display = "none";
+      defaultGroupRoots().forEach((host) => {
+        if (host.style.display !== "none") host.style.display = "none";
+      });
     }
     injectMultiEnv();
   };
