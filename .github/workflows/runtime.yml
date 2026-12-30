@@ -21,7 +21,7 @@ permissions:
 jobs:
   runtime:
     # 用 macOS runner：scripts/build-runtime.sh 会按 runner 的 Node 架构生成对应 artifact
-    runs-on: macos-latest
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
 
