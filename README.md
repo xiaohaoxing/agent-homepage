@@ -72,6 +72,8 @@ bash scripts/build-runtime.sh
 
 产物在 `dist/`。`.github/workflows/runtime.yml` 会在推送 `runtime-v*` tag 时构建并挂到 GitHub Release；把 `url` 与 `sha256` 填进 `runtime-release.json` 即可。也可以手动上传 `dist/homepage-runtime-*.tar.gz` 和 `.sha256`，然后填 `runtime-release.json`。
 
+GitHub 托管的 macOS arm64 runner 有时排队较久：在 Actions 里手动触发 workflow 时可把 `runner` 选为 `self-hosted`（需要自己注册 arm64 macOS runner），默认仍用 `macos-15`。
+
 本地开发/离线安装：
 
 ```bash
