@@ -11,6 +11,14 @@ on:
         description: "Homepage tag（如 v2.8.0）"
         required: true
         default: v2.8.0
+      runner:
+        description: "Runner 标签（GitHub 托管 macOS arm64 排队时可临时选自建 runner）"
+        required: true
+        default: macos-15
+        type: choice
+        options:
+          - macos-15
+          - self-hosted
   push:
     tags:
       - "runtime-v*"
@@ -21,7 +29,7 @@ permissions:
 jobs:
   runtime:
     # 用 macOS runner：scripts/build-runtime.sh 会按 runner 的 Node 架构生成对应 artifact
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     steps:
       - uses: actions/checkout@v4
 
